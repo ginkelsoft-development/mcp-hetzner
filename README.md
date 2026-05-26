@@ -1,15 +1,13 @@
 # mcp-hetzner
 
 [![CI](https://img.shields.io/github/actions/workflow/status/ginkelsoft-development/mcp-hetzner/ci.yml?branch=main&label=tests&logo=githubactions&logoColor=white)](https://github.com/ginkelsoft-development/mcp-hetzner/actions/workflows/ci.yml)
-[![PyPI version](https://img.shields.io/pypi/v/hetzner-mcp?logo=pypi&logoColor=white&label=pypi)](https://pypi.org/project/hetzner-mcp/)
-[![PyPI downloads](https://img.shields.io/pypi/dm/hetzner-mcp?logo=pypi&logoColor=white&label=downloads)](https://pypi.org/project/hetzner-mcp/)
 [![License: MIT](https://img.shields.io/github/license/ginkelsoft-development/mcp-hetzner?color=yellow)](LICENSE)
-[![Python](https://img.shields.io/pypi/pyversions/hetzner-mcp?logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![Python](https://img.shields.io/badge/python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![MCP](https://img.shields.io/badge/MCP-1.2+-8A2BE2)](https://modelcontextprotocol.io)
-[![Hetzner APIs](https://img.shields.io/badge/Hetzner-Cloud%20%7C%20DNS%20%7C%20Storage%20Box-D50C2D?logo=hetzner&logoColor=white)](https://docs.hetzner.cloud/)
+[![Hetzner APIs](https://img.shields.io/badge/Hetzner-Cloud%20%7C%20DNS%20%7C%20Storage%20Box-D50C2D)](https://docs.hetzner.cloud/)
 [![Transport](https://img.shields.io/badge/transport-stdio%20%7C%20HTTP-1f6feb)](#use-it-in-an-mcp-compatible-host)
 [![Tools](https://img.shields.io/badge/tools-137-success)](#tool-naming)
-[![Ruff](https://img.shields.io/badge/code%20style-ruff-FCC21B?logo=ruff&logoColor=black)](https://github.com/astral-sh/ruff)
+[![Ruff](https://img.shields.io/badge/code%20style-ruff-FCC21B)](https://github.com/astral-sh/ruff)
 [![GitHub stars](https://img.shields.io/github/stars/ginkelsoft-development/mcp-hetzner?style=flat&logo=github)](https://github.com/ginkelsoft-development/mcp-hetzner/stargazers)
 [![GitHub issues](https://img.shields.io/github/issues/ginkelsoft-development/mcp-hetzner?logo=github)](https://github.com/ginkelsoft-development/mcp-hetzner/issues)
 [![Last commit](https://img.shields.io/github/last-commit/ginkelsoft-development/mcp-hetzner?logo=git&logoColor=white)](https://github.com/ginkelsoft-development/mcp-hetzner/commits/main)
@@ -39,37 +37,36 @@ so any MCP-aware agent can manage your Hetzner infrastructure conversationally.
 
 ## Install
 
-Python 3.10+ required. Pick whichever install method matches your workflow —
-they all expose the same `hetzner-mcp` command.
+Python 3.10+ required. Install directly from GitHub.
 
-### Option A — pipx (recommended for end users)
+### Option A — pipx from GitHub (recommended for end users)
 
 ```bash
-pipx install hetzner-mcp
+pipx install git+https://github.com/ginkelsoft-development/mcp-hetzner.git
 ```
 
 Pipx installs the package in an isolated environment and adds `hetzner-mcp`
-to your `$PATH`. Upgrading later: `pipx upgrade hetzner-mcp`.
-
-### Option B — uvx (no install, run on demand)
+to your `$PATH`. Upgrade later with:
 
 ```bash
-uvx hetzner-mcp --list-tools
+pipx upgrade hetzner-mcp
 ```
 
-[`uvx`](https://docs.astral.sh/uv/) downloads the package into a disposable
-environment and runs it. Many MCP host applications can use `uvx` as the
-`command` directly, so users never have to install anything explicitly.
+To pin a specific tag/branch, append `@<ref>`:
 
-### Option C — pip in a virtualenv
+```bash
+pipx install "git+https://github.com/ginkelsoft-development/mcp-hetzner.git@main"
+```
+
+### Option B — pip in a virtualenv
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install hetzner-mcp
+pip install git+https://github.com/ginkelsoft-development/mcp-hetzner.git
 ```
 
-### Option D — from source (for contributors)
+### Option C — clone for development
 
 ```bash
 git clone https://github.com/ginkelsoft-development/mcp-hetzner.git
@@ -110,24 +107,6 @@ Drop the snippet below into the host's MCP-server config and you're done.
   "mcpServers": {
     "hetzner": {
       "command": "hetzner-mcp",
-      "env": {
-        "HCLOUD_TOKEN": "...",
-        "HDNS_TOKEN": "...",
-        "HETZNER_TOKEN": "..."
-      }
-    }
-  }
-}
-```
-
-If you prefer no install at all, swap `command` for `uvx`:
-
-```json
-{
-  "mcpServers": {
-    "hetzner": {
-      "command": "uvx",
-      "args": ["hetzner-mcp"],
       "env": {
         "HCLOUD_TOKEN": "...",
         "HDNS_TOKEN": "...",
